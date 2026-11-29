@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Admin Panel | Piece by PC</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/dialog.css">
+<link rel="stylesheet" href="css/mobile.css">
+<script src="js/theme.js"></script>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="#" class="brand">
+      <div class="brand-icon">P</div>
+      <div class="brand-copy">
+        <div class="brand-name">Piece by PC</div>
+        <div class="brand-sub">Admin workspace</div>
+      </div>
+    </a>
+    <div class="nav-heading">Management</div>
+
+    <nav class="nav-menu">
+      <a href="#" class="nav-link active" data-page="dashboard">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-text">Dashboard</span>
+      </a>
+      <a href="#" class="nav-link" data-page="products">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><span class="nav-text">Products</span>
+      </a>
+      <a href="#" class="nav-link" data-page="history">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3"/><path d="M17 20V4M17 4l-3 3M17 4l3 3"/></svg></span><span class="nav-text"><span class="nav-long">Stock </span>history</span>
+      </a>
+      <a href="#" class="nav-link" data-page="orders">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="nav-text">Orders</span>
+      </a>
+      <a href="#" class="nav-link" data-page="customers">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.7c1.9.8 3.1 2.6 3.5 5.3"/></svg></span><span class="nav-text">Customers</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-info">
+        <div class="avatar" id="userAvatar">A</div>
+        <div class="user-copy">
+          <div class="user-name" id="userName">Loading...</div>
+          <div class="user-email" id="userEmail"></div>
+        </div>
+      </div>
+
+      <a href="userMenu.html" class="signout" >
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="signout-text">Customer store</span>
+      </a>
+
+      <button class="signout" id="signoutBtn">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="m16 8 4 4-4 4M20 12H9"/></svg></span><span class="signout-text">Sign out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+
+      <a href="#" class="topbar-brand" aria-label="Piece by PC"><span class="brand-icon">P</span><span class="topbar-brand-name">Piece by PC</span></a>
+
+      <div class="topbar-right">
+        <div class="account-status">
+          <span class="status-dot"></span>
+          Administrator
+        </div>
+        <button class="theme-btn" id="themeToggle">☀<span class="theme-label">&nbsp;&nbsp;Light mode</span></button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="page-section active" id="page-dashboard">
+        <div class="page-heading">
+          <h1>Dashboard</h1>
+        </div>
+
+        <div class="stat-grid" id="statGrid"></div>
+
+        <div class="panel-grid">
+          <div class="panel-box">
+            <h3>Sales, last 7 days</h3>
+            <div class="bar-chart" id="salesChart"></div>
+          </div>
+          <div class="panel-box">
+            <h3>Top products</h3>
+            <div id="topProducts"></div>
+          </div>
+        </div>
+
+        <div class="panel-grid" style="margin-top:18px;">
+          <div class="panel-box">
+            <h3>Recent orders</h3>
+            <div id="recentOrders"></div>
+          </div>
+          <div class="panel-box">
+            <h3>Low stock</h3>
+            <div id="lowStock"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="page-section" id="page-products">
+        <div class="page-heading">
+          <h1>Products</h1>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input type="search" id="productSearch" placeholder="Search products by name or item code...">
+          </div>
+          <select class="select" id="productFilter">
+            <option value="all">All products</option>
+            <option value="available">Available</option>
+            <option value="hidden">Hidden</option>
+            <option value="low">Low stock</option>
+          </select>
+          <select class="select" id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All categories</option>
+          </select>
+          <button class="btn" id="addProductBtn">+ Add product</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th><th class="num">Price</th><th class="num">Stock</th>
+                <th>Visible</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="productRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STOCK HISTORY -->
+      <section class="page-section" id="page-history">
+        <div class="page-heading">
+          <h1>Stock history</h1>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input type="search" id="historySearch" placeholder="Search by item code, product, reason or order...">
+          </div>
+          <select class="select" id="historyFilter" aria-label="Filter by movement type">
+            <option value="all">All movements</option>
+            <option value="initial">Opening stock</option>
+            <option value="stock_in">Stock in</option>
+            <option value="stock_out">Stock out</option>
+            <option value="sale">Sales</option>
+            <option value="adjustment">Corrections</option>
+          </select>
+          <button class="btn ghost" id="exportHistoryBtn">Export CSV</button>
+        </div>
+
+        <div class="form-message" id="historyNotice"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th><th>Item</th><th>Type</th>
+                <th class="num">Change</th><th class="num">Stock</th>
+                <th>Reason / order</th><th>BY</th>
+              </tr>
+            </thead>
+            <tbody id="historyRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="page-section" id="page-orders">
+        <div class="page-heading">
+          <h1>Orders</h1>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input type="search" id="orderSearch" placeholder="Search by order number or customer...">
+          </div>
+          <select class="select" id="orderFilter">
+            <option value="all">All statuses</option>
+            <option>Pending</option>
+            <option>Processing</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+          </select>
+          <button class="btn ghost" id="exportOrdersBtn">Export CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order</th><th>Customer</th><th>Date</th>
+                <th class="num">Total</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="orderRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section class="page-section" id="page-customers">
+        <div class="page-heading">
+          <h1>Customers</h1>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input type="search" id="customerSearch" placeholder="Search by name or email...">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Customer</th><th>Role</th><th class="num">Orders</th>
+                <th class="num">Total spent</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="customerRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="page-footer">
+      <span>Piece by PC</span>
+      <span>© 2026</span>
+    </footer>
+  </main>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="checkout-modal" id="productModal">
+  <div class="checkout-box admin-modal-box">
+    <div class="checkout-header">
+      <h2 id="productModalTitle">Add product</h2>
+      <button class="close-checkout" data-close="productModal">&times;</button>
+    </div>
+
+    <form id="productForm" novalidate>
+      <div class="field">
+        <label for="pName">Name</label>
+        <input id="pName" type="text" required>
+      </div>
+      <div class="field">
+        <label for="pCategory">Category</label>
+        <select class="select" id="pCategory" required>
+          <option value="">Select a category</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pCode">Item code</label>
+        <input id="pCode" type="text" maxlength="20" autocomplete="off" placeholder="e.g. CPU-0001" required>
+        <small class="field-hint">Unique. Letters, numbers and dashes only (2 to 20 characters).</small>
+      </div>
+      <div class="field">
+        <label for="pDescription">Description</label>
+        <textarea id="pDescription"></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="pPrice">Price (₱)</label>
+          <input id="pPrice" type="number" min="0" step="0.01" required>
+        </div>
+        <div class="field">
+          <label for="pStock" id="pStockLabel">Opening stock</label>
+          <input id="pStock" type="number" min="0" step="1" required>
+          <small class="field-hint" id="pStockHint"></small>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pImage">Image URL</label>
+        <input id="pImage" type="url" placeholder="https://...">
+      </div>
+      <div class="field">
+        <label>Visible to customers</label>
+        <label class="switch">
+          <input id="pAvailable" type="checkbox" checked>
+          <span class="switch-track"></span>
+        </label>
+      </div>
+
+      <div class="form-message" id="productMessage"></div>
+
+      <div class="modal-buttons">
+        <button type="button" class="btn ghost" data-close="productModal">Cancel</button>
+        <button type="submit" class="btn" id="productSave">Save product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- STOCK MODAL -->
+<div class="checkout-modal" id="stockModal">
+  <div class="checkout-box admin-modal-box">
+    <div class="checkout-header">
+      <h2>Update stock</h2>
+      <button class="close-checkout" data-close="stockModal">&times;</button>
+    </div>
+
+    <form id="stockForm" novalidate>
+      <div class="mini-row"><span class="muted">Item</span><strong id="sProduct">-</strong></div>
+      <div class="mini-row" style="margin-bottom:16px;"><span class="muted">On hand</span><strong id="sCurrent">0</strong></div>
+
+      <div class="field">
+        <label for="sType">Movement</label>
+        <select class="select" id="sType">
+          <option value="stock_in">Stock in (add received units)</option>
+          <option value="stock_out">Stock out (remove units)</option>
+          <option value="adjustment">Correction (set the counted total)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sQuantity" id="sQuantityLabel">Quantity</label>
+        <input id="sQuantity" type="number" min="1" step="1" required>
+        <small class="field-hint" id="sPreview"></small>
+      </div>
+      <div class="field">
+        <label for="sReason" id="sReasonLabel">Reason / note</label>
+        <input id="sReason" type="text" maxlength="200" placeholder="e.g. Delivery from supplier">
+      </div>
+
+      <div class="form-message" id="stockMessage"></div>
+
+      <div class="modal-buttons">
+        <button type="button" class="btn ghost" data-close="stockModal">Cancel</button>
+        <button type="submit" class="btn" id="stockSave">Save movement</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="checkout-modal" id="orderModal">
+  <div class="checkout-box admin-modal-box">
+    <div class="checkout-header">
+      <h2 id="orderModalTitle">Order</h2>
+      <button class="close-checkout" data-close="orderModal">&times;</button>
+    </div>
+    <div id="orderModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/dialog.js"></script>
+<script src="js/categories.js"></script>
+<script src="js/models.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>

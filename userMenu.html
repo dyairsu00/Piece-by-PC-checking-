@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Customer Store | Piece by PC</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/userMenu.css">
+<link rel="stylesheet" href="css/dialog.css">
+<link rel="stylesheet" href="css/mobile.css">
+<script src="js/theme.js"></script>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="#" class="brand">
+      <div class="brand-icon">P</div>
+      <div class="brand-copy">
+        <div class="brand-name">Piece by PC</div>
+        <div class="brand-sub">Customer workspace</div>
+      </div>
+    </a>
+    <div class="nav-heading">Shopping</div>
+
+    <nav class="nav-menu">
+      <a href="#" class="nav-link active" id="browseNav">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+        <span class="nav-text">Browse products</span>
+      </a>
+
+      <a href="#" class="nav-link" id="ordersNav">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+        <span class="nav-text">My orders</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-info">
+        <div class="avatar" id="userAvatar">U</div>
+        <div class="user-copy">
+          <div class="user-name" id="userName">Loading...</div>
+          <div class="user-email" id="userEmail"></div>
+        </div>
+      </div>
+
+      <a href="admin.html" class="signout" id="adminLink" style="display:none;">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
+        <span class="signout-text">Admin panel</span>
+      </a>
+
+      <button class="signout" id="signoutBtn">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="m16 8 4 4-4 4M20 12H9"/></svg></span>
+        <span class="signout-text">Sign out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+
+      <a href="#" class="topbar-brand" aria-label="Piece by PC"><span class="brand-icon">P</span><span class="topbar-brand-name">Piece by PC</span></a>
+
+      <div class="topbar-right">
+        <div class="account-status">
+          <span class="status-dot"></span>
+          Customer account
+        </div>
+
+        <button class="theme-btn" id="themeToggle">
+          ☀<span class="theme-label">&nbsp;&nbsp;Light mode</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- BROWSE PAGE -->
+      <section id="browsePage">
+        <div class="page-heading">
+          <h1>Browse products</h1>
+          <div class="cart-summary">
+            <div class="cart-count">
+              Cart <strong id="cartCount">0 items</strong>
+            </div>
+
+            <button class="checkout-btn" id="checkoutBtn">
+              Check out ₱<span id="cartTotal">0.00</span>
+            </button>
+          </div>
+        </div>
+
+        
+
+        <div class="search-row">
+          <div class="search-wrap">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search products by name or item number..."
+            >
+          </div>
+        </div>
+
+        <div class="cat-chips" id="catChips" aria-label="Filter by part type"></div>
+
+        <div class="product-grid" id="productGrid">
+          <div class="product-message">Loading products...</div>
+        </div>
+      </section>
+
+      <!-- MY ORDERS PAGE -->
+      <section id="ordersPage">
+        <div class="page-heading">
+          <h1>My orders</h1>
+        </div>
+
+        <div class="orders-panel">
+          <h2>Order history</h2>
+          <p>Your previous purchases and order status will appear here.</p>
+
+          <div id="orderHistoryList" style="margin-top:20px;">
+            <p>No orders available yet.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="page-footer">
+      <span>Piece by PC</span>
+      <span>© 2026</span>
+    </footer>
+  </main>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-box">
+    <div class="checkout-header">
+      <h2>Checkout</h2>
+      <button class="close-checkout" id="closeCheckout">&times;</button>
+    </div>
+
+    <p class="checkout-subtitle">
+      Review your orders. Select products you want to remove from your cart.
+    </p>
+
+    <div class="checkout-list" id="checkoutList"></div>
+
+    <div class="checkout-actions">
+      <button class="remove-selected" id="removeSelected">
+        Remove selected
+      </button>
+    </div>
+
+    <div class="address-section">
+      <h3>Delivery address</h3>
+      <div class="address-grid">
+        <label class="full">Recipient name
+          <input type="text" id="addrName" autocomplete="name">
+        </label>
+        <label class="full">Contact number
+          <input type="tel" id="addrPhone" autocomplete="tel" placeholder="09XX XXX XXXX">
+        </label>
+        <label class="full">House / unit no. and street
+          <input type="text" id="addrStreet" autocomplete="address-line1">
+        </label>
+        <label>Barangay
+          <input type="text" id="addrBarangay">
+        </label>
+        <label>City / municipality
+          <input type="text" id="addrCity" autocomplete="address-level2">
+        </label>
+        <label>Province
+          <input type="text" id="addrProvince" autocomplete="address-level1">
+        </label>
+        <label>Postal code
+          <input type="text" id="addrPostal" autocomplete="postal-code" inputmode="numeric">
+        </label>
+      </div>
+      <label class="save-default">
+        <input type="checkbox" id="addrSaveDefault">
+        Save as my default address
+      </label>
+    </div>
+
+    <div class="checkout-total">
+      <span>Total</span>
+      <strong>₱<span id="checkoutTotal">0.00</span></strong>
+    </div>
+
+    <button class="place-order-btn" id="placeOrder">
+      Place order
+    </button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/dialog.js"></script>
+<script src="js/categories.js"></script>
+<script src="js/models.js"></script>
+<script src="js/userMenu.js"></script>
+
+</body>
+</html>

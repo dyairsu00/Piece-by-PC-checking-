@@ -905,7 +905,7 @@ document.getElementById("signoutBtn").addEventListener("click", async () => {
     });
     return;
   }
-
+  localStorage.removeItem("pieceByPCCart");
   window.location.replace("index.html");
 });
 
